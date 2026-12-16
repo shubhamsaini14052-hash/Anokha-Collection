@@ -20,18 +20,18 @@ const plusJakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'ANOKHA COLLECTION | Curated Elegance & Timeless Style',
   description:
-    'Interactive luxury e-commerce demo homepage for Anokha Collection — curated apparel, artisanal jewellery, home living, and gift editions.',
+    "Anokha Collection women's clothing store in Kanker Khera, Meerut — stitched & unstitched sarees, stitched, unstitched & semi-stitched suits across summer and winter collections.",
   openGraph: {
     title: 'ANOKHA COLLECTION | Curated Elegance & Timeless Style',
     description:
-      'Interactive luxury e-commerce demo homepage for Anokha Collection — curated apparel, artisanal jewellery, home living, and gift editions.',
+      "Anokha Collection women's clothing store in Kanker Khera, Meerut — stitched & unstitched sarees, stitched, unstitched & semi-stitched suits across summer and winter collections.",
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'ANOKHA COLLECTION | Curated Elegance & Timeless Style',
     description:
-      'Interactive luxury e-commerce demo homepage for Anokha Collection — curated apparel, artisanal jewellery, home living, and gift editions.',
+      "Anokha Collection women's clothing store in Kanker Khera, Meerut — stitched & unstitched sarees, stitched, unstitched & semi-stitched suits across summer and winter collections.",
   },
 };
 

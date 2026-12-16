@@ -43,7 +43,7 @@ export default function FeaturedProducts({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-[12px] tracking-[0.16em] uppercase text-[#7A6443] font-medium mb-2">
-              Featured Catalogue · Illustrative Demo Pricing in INR
+              Sarees &amp; Suits · Summer &amp; Winter Collections
             </p>
             <h2 className="font-serif text-[clamp(1.85rem,3vw,2.75rem)] leading-[1.15] font-normal text-[#111111]">
               Curated Just for You
@@ -85,7 +85,7 @@ export default function FeaturedProducts({
                       : 'text-[#252525] hover:text-[#111111] hover:bg-white/60'
                   }`}
                 >
-                  {col.name.replace('Handcrafted ', '').replace('Artisanal ', '').replace('Curated ', '')}
+                  {col.shortLabel}
                 </button>
               );
             })}

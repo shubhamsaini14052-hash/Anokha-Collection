@@ -28,42 +28,47 @@ test('filterProducts filters by category, best sellers, and search query', () =>
   const featured = filterProducts(PRODUCTS, { onlyFeatured: true });
   assert.equal(featured.length, 8);
 
-  const jewellery = filterProducts(PRODUCTS, {
+  const sarees = filterProducts(PRODUCTS, {
     onlyFeatured: true,
-    category: 'jewellery',
+    category: 'sarees',
   });
-  assert.equal(jewellery.length, 2);
+  assert.equal(sarees.length, 2);
 
-  const searchSilk = filterProducts(PRODUCTS, { query: 'chanderi' });
-  assert.ok(searchSilk.length >= 1);
-  assert.ok(searchSilk.some((p) => p.id === 'anokha-chanderi-kurta-set'));
+  const searchWinter = filterProducts(PRODUCTS, { query: 'winter' });
+  assert.ok(searchWinter.length >= 4);
+  assert.ok(
+    searchWinter.some((p) => p.id === 'anokha-stitched-suit-winter')
+  );
 });
 
 test('cart operations add, increment, decrement, remove, and compute totals', () => {
-  const kurta = PRODUCTS[0];
-  const earrings = PRODUCTS[1];
+  const saree = PRODUCTS[0];
+  const unstitchedSaree = PRODUCTS[1];
 
-  let cart = addToCart([], kurta, 'M');
-  cart = addToCart(cart, kurta, 'M');
-  cart = addToCart(cart, earrings, 'Matte Gold');
+  let cart = addToCart([], saree, 'M');
+  cart = addToCart(cart, saree, 'M');
+  cart = addToCart(cart, unstitchedSaree, '5.5m Saree + 0.8m Blouse Piece');
 
   const totals = calculateCartTotals(cart);
   assert.equal(totals.itemCount, 3);
-  assert.equal(totals.subtotal, kurta.price * 2 + earrings.price);
+  assert.equal(totals.subtotal, saree.price * 2 + unstitchedSaree.price);
   assert.ok(totals.totalSavings > 0);
 
-  const decreased = updateCartQuantity(cart, `${kurta.id}::M`, -2);
+  const decreased = updateCartQuantity(cart, `${saree.id}::M`, -2);
   assert.equal(decreased.length, 1);
-  assert.equal(decreased[0].productId, earrings.id);
+  assert.equal(decreased[0].productId, unstitchedSaree.id);
 
-  const emptied = removeFromCart(decreased, `${earrings.id}::Matte Gold`);
+  const emptied = removeFromCart(
+    decreased,
+    `${unstitchedSaree.id}::5.5m Saree + 0.8m Blouse Piece`
+  );
   assert.equal(emptied.length, 0);
 });
 
 test('toggleWishlistItem adds and removes product IDs idempotently', () => {
-  const added = toggleWishlistItem([], 'anokha-chanderi-kurta-set');
-  assert.deepEqual(added, ['anokha-chanderi-kurta-set']);
-  const removed = toggleWishlistItem(added, 'anokha-chanderi-kurta-set');
+  const added = toggleWishlistItem([], 'anokha-stitched-saree-chanderi');
+  assert.deepEqual(added, ['anokha-stitched-saree-chanderi']);
+  const removed = toggleWishlistItem(added, 'anokha-stitched-saree-chanderi');
   assert.deepEqual(removed, []);
 });
 

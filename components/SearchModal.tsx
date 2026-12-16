@@ -67,7 +67,7 @@ export default function SearchModal({
             type="search"
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Search Chanderi kurta, brass earrings, ceramic vase, gift box..."
+            placeholder="Search stitched saree, unstitched suit, semi-stitched, summer, winter..."
             className="flex-1 bg-transparent text-sm text-[#111111] placeholder:text-[#252525]/45 focus:outline-none"
           />
           <button
@@ -85,7 +85,7 @@ export default function SearchModal({
             <span>
               {query.trim()
                 ? `${results.length} matching demo item${results.length === 1 ? '' : 's'}`
-                : 'Popular Demo Pieces'}
+                : 'Popular Sarees & Suits'}
             </span>
             {query.trim() && results.length > 0 && (
               <button
@@ -137,8 +137,8 @@ export default function SearchModal({
             </div>
           ) : (
             <p className="py-8 text-center text-sm text-[#252525]/75">
-              No demo items matched &ldquo;{query}&rdquo;. Try searching for
-              silk, brass, ceramic, or gift.
+              No items matched &ldquo;{query}&rdquo;. Try searching for saree,
+              stitched suit, unstitched, semi-stitched, summer, or winter.
             </p>
           )}
         </div>
