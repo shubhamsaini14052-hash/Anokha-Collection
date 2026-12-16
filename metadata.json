@@ -1,0 +1,6 @@
+{
+  "name": "ANOKHA COLLECTION",
+  "description": "Interactive luxury e-commerce demo homepage for Anokha Collection — curated apparel, artisanal jewellery, home living, and gift editions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
